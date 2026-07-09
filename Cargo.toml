@@ -1,0 +1,27 @@
+[package]
+name = "tauri-plugin-screenshots"
+version = "2.2.0"
+authors = [ "ayangweb" ]
+description = "Get screenshots of windows and monitors."
+repository = "https://github.com/ayangweb/tauri-plugin-screenshots"
+keywords = ["screenshots", "tauri", "tauri-plugin"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
+links = "tauri-plugin-screenshots"
+
+[dependencies]
+tauri = { version = "2" }
+serde = "1"
+thiserror = "2"
+xcap = "0.3"
+
+[target."cfg(target_os = \"macos\")".dependencies]
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }
